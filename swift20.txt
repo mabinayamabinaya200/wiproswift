@@ -1,0 +1,133 @@
+program1: simple list view 
+
+import SwiftUI
+
+struct ContentView: View {
+    let fruits = ["Apple", "Mango", "Orange", "Banana", "Grapes"]
+
+    var body: some View {
+        List(fruits, id: \.self) { fruit in
+            Text(fruit)
+                .font(.title3)
+        }
+    }
+}
+
+program2: student details list
+
+import SwiftUI
+
+struct ContentView: View {
+    let students = [
+        "Abinaya",
+        "Priya",
+        "Kaviya",
+        "Divya",
+        "Ram"
+    ]
+
+    var body: some View {
+        NavigationStack {
+            List(students, id: \.self) { student in
+                HStack {
+                    Image(systemName: "person.circle.fill")
+                        .foregroundColor(.blue)
+
+                    Text(student)
+                }
+            }
+            .navigationTitle("Students")
+        }
+    }
+}
+
+program3: scrollview with images
+
+
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 20) {
+                ForEach(1...10, id: \.self) { number in
+                    VStack {
+                        Image(systemName: "photo")
+                            .font(.system(size: 50))
+                            .foregroundColor(.blue)
+
+                        Text("Image \(number)")
+                            .font(.headline)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(Color.gray.opacity(0.2))
+                    .cornerRadius(10)
+                }
+            }
+            .padding()
+        }
+    }
+}
+
+program4:  navigation between two screens
+
+
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 20) {
+                Text("Welcome Home")
+                    .font(.largeTitle)
+
+                NavigationLink("Go to Profile") {
+                    ProfileView()
+                }
+                .font(.title2)
+            }
+            .navigationTitle("Home")
+        }
+    }
+}
+
+struct ProfileView: View {
+    var body: some View {
+        VStack {
+            Image(systemName: "person.circle.fill")
+                .font(.system(size: 80))
+                .foregroundColor(.blue)
+
+            Text("Profile Screen")
+                .font(.largeTitle)
+        }
+        .navigationTitle("Profile")
+    }
+}
+
+program5:  interactive to do list
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var tasks = [
+        "Learn Swift",
+        "Practice SwiftUI",
+        "Upload to GitHub"
+    ]
+
+    var body: some View {
+        NavigationStack {
+            List {
+                ForEach(tasks, id: \.self) { task in
+                    Text(task)
+                }
+                .onDelete { indexSet in
+                    tasks.remove(atOffsets: indexSet)
+                }
+            }
+            .navigationTitle("My Tasks")
+        }
+    }
+}
