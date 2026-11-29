@@ -1,0 +1,141 @@
+program1: simple counter app
+
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var count = 0
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Counter App")
+                .font(.largeTitle)
+
+            Text("\(count)")
+                .font(.system(size: 50))
+                .bold()
+
+            Button("Increase") {
+                count += 1
+            }
+            .padding()
+            .background(Color.blue)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+        }
+        .padding()
+    }
+}
+
+
+program2: decrease counter 
+
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var count = 10
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Decrease Counter")
+                .font(.title)
+
+            Text("\(count)")
+                .font(.largeTitle)
+
+            Button("Decrease") {
+                count -= 1
+            }
+            .padding()
+            .background(Color.red)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+        }
+    }
+}
+
+program3: reset counter
+
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var count = 0
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Counter: \(count)")
+                .font(.largeTitle)
+
+            Button("Increase") {
+                count += 1
+            }
+
+            Button("Reset") {
+                count = 0
+            }
+            .foregroundColor(.red)
+        }
+        .padding()
+    }
+}
+
+
+program4: like button
+
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var isLiked = false
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Like My App")
+                .font(.title)
+
+            Button {
+                isLiked.toggle()
+            } label: {
+                Image(systemName: isLiked ? "heart.fill" : "heart")
+                    .font(.system(size: 60))
+                    .foregroundColor(.red)
+            }
+
+            Text(isLiked ? "Liked!" : "Not Liked")
+        }
+        .padding()
+    }
+}
+
+
+program5: show and hide password
+
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var password = ""
+    @State private var showPassword = false
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Password")
+                .font(.title)
+
+            if showPassword {
+                TextField("Enter Password", text: $password)
+            } else {
+                SecureField("Enter Password", text: $password)
+            }
+
+            Button(showPassword ? "Hide Password" : "Show Password") {
+                showPassword.toggle()
+            }
+        }
+        .textFieldStyle(.roundedBorder)
+        .padding()
+    }
+}
+
