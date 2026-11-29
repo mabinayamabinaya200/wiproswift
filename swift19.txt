@@ -1,0 +1,178 @@
+program1: basic login screen
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var email = ""
+    @State private var password = ""
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Login")
+                .font(.largeTitle)
+                .bold()
+
+            TextField("Enter Email", text: $email)
+                .textFieldStyle(.roundedBorder)
+
+            SecureField("Enter Password", text: $password)
+                .textFieldStyle(.roundedBorder)
+
+            Button("Login") {
+                print("Login Button Clicked")
+            }
+            .padding()
+            .background(Color.blue)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+        }
+        .padding()
+    }
+}
+
+program2: login with empty field validation
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var email = ""
+    @State private var password = ""
+    @State private var message = ""
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Login")
+                .font(.largeTitle)
+
+            TextField("Enter Email", text: $email)
+                .textFieldStyle(.roundedBorder)
+
+            SecureField("Enter Password", text: $password)
+                .textFieldStyle(.roundedBorder)
+
+            Button("Login") {
+                if email.isEmpty || password.isEmpty {
+                    message = "Please fill all fields"
+                } else {
+                    message = "Login Successful"
+                }
+            }
+
+            Text(message)
+                .foregroundColor(.blue)
+        }
+        .padding()
+    }
+}
+
+program3: password length validation
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var password = ""
+    @State private var message = ""
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Password Checker")
+                .font(.title)
+
+            SecureField("Enter Password", text: $password)
+                .textFieldStyle(.roundedBorder)
+
+            Button("Check Password") {
+                if password.count >= 8 {
+                    message = "Password is valid"
+                } else {
+                    message = "Password must have 8 characters"
+                }
+            }
+
+            Text(message)
+                .foregroundColor(.blue)
+        }
+        .padding()
+    }
+}
+
+program4: confirm password validation
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var password = ""
+    @State private var confirmPassword = ""
+    @State private var message = ""
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Confirm Password")
+                .font(.title)
+
+            SecureField("Enter Password", text: $password)
+                .textFieldStyle(.roundedBorder)
+
+            SecureField("Confirm Password", text: $confirmPassword)
+                .textFieldStyle(.roundedBorder)
+
+            Button("Submit") {
+                if password == confirmPassword {
+                    message = "Password Matched"
+                } else {
+                    message = "Password Does Not Match"
+                }
+            }
+
+            Text(message)
+                .foregroundColor(.blue)
+        }
+        .padding()
+    }
+}
+
+program5: registration form with validation
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var name = ""
+    @State private var email = ""
+    @State private var password = ""
+    @State private var message = ""
+
+    var body: some View {
+        VStack(spacing: 15) {
+            Text("Create Account")
+                .font(.largeTitle)
+                .bold()
+
+            TextField("Enter Name", text: $name)
+                .textFieldStyle(.roundedBorder)
+
+            TextField("Enter Email", text: $email)
+                .textFieldStyle(.roundedBorder)
+
+            SecureField("Enter Password", text: $password)
+                .textFieldStyle(.roundedBorder)
+
+            Button("Register") {
+                if name.isEmpty || email.isEmpty || password.isEmpty {
+                    message = "Please fill all fields"
+                } else if password.count < 8 {
+                    message = "Password must contain 8 characters"
+                } else {
+                    message = "Registration Successful!"
+                }
+            }
+            .padding()
+            .background(Color.green)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+
+            Text(message)
+                .foregroundColor(.blue)
+        }
+        .padding()
+    }
+}
