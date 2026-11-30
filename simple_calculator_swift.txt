@@ -1,0 +1,71 @@
+program1: simple calculator
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var num1 = ""
+    @State private var num2 = ""
+    @State private var result = ""
+
+    var body: some View {
+        VStack(spacing: 20) {
+
+            Text("Simple Calculator")
+                .font(.largeTitle)
+                .bold()
+
+            TextField("Enter First Number", text: $num1)
+                .keyboardType(.decimalPad)
+                .textFieldStyle(.roundedBorder)
+
+            TextField("Enter Second Number", text: $num2)
+                .keyboardType(.decimalPad)
+                .textFieldStyle(.roundedBorder)
+
+            HStack {
+                Button("+") {
+                    calculate("+")
+                }
+
+                Button("-") {
+                    calculate("-")
+                }
+
+                Button("*") {
+                    calculate("*")
+                }
+
+                Button("/") {
+                    calculate("/")
+                }
+            }
+            .font(.title)
+            .buttonStyle(.borderedProminent)
+
+            Text("Result: \(result)")
+                .font(.title2)
+        }
+        .padding()
+    }
+
+    func calculate(_ operation: String) {
+        guard let a = Double(num1),
+              let b = Double(num2) else {
+            result = "Enter valid numbers"
+            return
+        }
+
+        switch operation {
+        case "+":
+            result = "\(a + b)"
+        case "-":
+            result = "\(a - b)"
+        case "*":
+            result = "\(a * b)"
+        case "/":
+            result = b == 0 ? "Cannot divide by zero" : "\(a / b)"
+        default:
+            result = "Invalid operation"
+        }
+    }
+}
