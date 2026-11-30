@@ -1,0 +1,44 @@
+program1: BMI calculator
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var weight = ""
+    @State private var height = ""
+    @State private var result = ""
+
+    var body: some View {
+        VStack(spacing: 20) {
+
+            Text("BMI Calculator")
+                .font(.largeTitle)
+                .bold()
+
+            TextField("Weight in kg", text: $weight)
+                .keyboardType(.decimalPad)
+                .textFieldStyle(.roundedBorder)
+
+            TextField("Height in meters", text: $height)
+                .keyboardType(.decimalPad)
+                .textFieldStyle(.roundedBorder)
+
+            Button("Calculate BMI") {
+                if let w = Double(weight),
+                   let h = Double(height),
+                   w > 0 && h > 0 {
+
+                    let bmi = w / (h * h)
+                    result = String(format: "BMI: %.2f", bmi)
+
+                } else {
+                    result = "Enter valid weight and height"
+                }
+            }
+            .buttonStyle(.borderedProminent)
+
+            Text(result)
+                .font(.title2)
+        }
+        .padding()
+    }
+}
