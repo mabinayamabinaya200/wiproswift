@@ -1,0 +1,208 @@
+program1: profile card UI
+
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack(spacing: 15) {
+
+            Image(systemName: "person.crop.circle.fill")
+                .font(.system(size: 90))
+                .foregroundColor(.blue)
+
+            Text("Abinaya")
+                .font(.title)
+                .bold()
+
+            Text("iOS Developer")
+                .foregroundColor(.gray)
+
+            Button("Follow") {
+                print("Follow Button Clicked")
+            }
+            .padding()
+            .frame(width: 150)
+            .background(Color.blue)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+        }
+        .padding(30)
+        .background(Color.gray.opacity(0.1))
+        .cornerRadius(20)
+        .padding()
+    }
+}
+
+program2: product card UI
+
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+
+            Image(systemName: "headphones")
+                .resizable()
+                .scaledToFit()
+                .frame(height: 120)
+                .frame(maxWidth: .infinity)
+                .foregroundColor(.blue)
+
+            Text("Wireless Headphones")
+                .font(.title3)
+                .bold()
+
+            Text("High quality sound with comfortable design")
+                .font(.subheadline)
+                .foregroundColor(.gray)
+
+            Text("₹1,499")
+                .font(.title2)
+                .bold()
+                .foregroundColor(.green)
+
+            Button("Buy Now") {
+                print("Product Selected")
+            }
+            .frame(maxWidth: .infinity)
+            .padding()
+            .background(Color.blue)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+        }
+        .padding()
+        .background(Color.white)
+        .cornerRadius(15)
+        .shadow(radius: 5)
+        .padding()
+    }
+}
+
+program3: custom color buttons
+
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack(spacing: 20) {
+
+            Button("Login") {
+                print("Login Clicked")
+            }
+            .frame(maxWidth: .infinity)
+            .padding()
+            .background(Color.blue)
+            .foregroundColor(.white)
+            .cornerRadius(12)
+
+            Button("Sign Up") {
+                print("Sign Up Clicked")
+            }
+            .frame(maxWidth: .infinity)
+            .padding()
+            .background(Color.green)
+            .foregroundColor(.white)
+            .cornerRadius(12)
+
+            Button("Cancel") {
+                print("Cancel Clicked")
+            }
+            .frame(maxWidth: .infinity)
+            .padding()
+            .background(Color.red)
+            .foregroundColor(.white)
+            .cornerRadius(12)
+        }
+        .padding()
+    }
+}
+
+program4:  image gallery UI
+
+import SwiftUI
+
+struct ContentView: View {
+    let images = [
+        "sun.max.fill",
+        "moon.fill",
+        "cloud.fill",
+        "leaf.fill",
+        "heart.fill",
+        "star.fill"
+    ]
+
+    let columns = [
+        GridItem(.flexible()),
+        GridItem(.flexible())
+    ]
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                LazyVGrid(columns: columns, spacing: 20) {
+                    ForEach(images, id: \.self) { image in
+                        VStack {
+                            Image(systemName: image)
+                                .font(.system(size: 50))
+                                .foregroundColor(.blue)
+                                .frame(height: 100)
+
+                            Text(image)
+                                .font(.caption)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .background(Color.gray.opacity(0.1))
+                        .cornerRadius(12)
+                    }
+                }
+                .padding()
+            }
+            .navigationTitle("Image Gallery")
+        }
+    }
+}
+
+program5: food menu card UI
+
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        VStack(spacing: 15) {
+
+            Image(systemName: "takeoutbag.and.cup.and.straw.fill")
+                .font(.system(size: 70))
+                .foregroundColor(.orange)
+
+            Text("Delicious Pizza")
+                .font(.title)
+                .bold()
+
+            Text("Freshly prepared cheese pizza")
+                .foregroundColor(.gray)
+
+            HStack {
+                Text("Price: ₹199")
+                    .font(.headline)
+
+                Spacer()
+
+                Text("⭐ 4.5")
+                    .font(.headline)
+            }
+
+            Button("Order Now") {
+                print("Order Placed")
+            }
+            .frame(maxWidth: .infinity)
+            .padding()
+            .background(Color.orange)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+        }
+        .padding()
+        .background(Color.orange.opacity(0.1))
+        .cornerRadius(20)
+        .padding()
+    }
+}
