@@ -1,0 +1,159 @@
+program1: light on/off app
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var isLightOn = false
+
+    var body: some View {
+        VStack(spacing: 25) {
+
+            Image(systemName: isLightOn ? "lightbulb.fill" : "lightbulb")
+                .font(.system(size: 100))
+                .foregroundColor(isLightOn ? .yellow : .gray)
+
+            Text(isLightOn ? "Light is ON" : "Light is OFF")
+                .font(.title)
+
+            Button("Switch Light") {
+                isLightOn.toggle()
+            }
+            .padding()
+            .background(Color.blue)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+        }
+        .padding()
+    }
+}
+
+program2: dark mode toggle
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var isDarkMode = false
+
+    var body: some View {
+        VStack(spacing: 20) {
+
+            Image(systemName: isDarkMode ? "moon.fill" : "sun.max.fill")
+                .font(.system(size: 70))
+
+            Text(isDarkMode ? "Dark Mode" : "Light Mode")
+                .font(.largeTitle)
+
+            Toggle("Enable Dark Mode", isOn: $isDarkMode)
+                .padding()
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(isDarkMode ? Color.black : Color.white)
+        .foregroundColor(isDarkMode ? .white : .black)
+    }
+}
+
+program3: volume controller
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var volume = 50.0
+
+    var body: some View {
+        VStack(spacing: 25) {
+
+            Text("Volume Controller")
+                .font(.largeTitle)
+
+            Image(systemName: "speaker.wave.2.fill")
+                .font(.system(size: 60))
+
+            Text("Volume: \(Int(volume))%")
+                .font(.title2)
+
+            Slider(value: $volume, in: 0...100)
+                .padding()
+        }
+        .padding()
+    }
+}
+
+program4: age selector using stepper
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var age = 20
+
+    var body: some View {
+        VStack(spacing: 25) {
+
+            Text("Age Selector")
+                .font(.largeTitle)
+
+            Text("Your Age: \(age)")
+                .font(.title)
+
+            Stepper("Select Age", value: $age, in: 1...100)
+                .padding()
+        }
+        .padding()
+    }
+}
+
+program5: like & dislike app
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var likes = 0
+    @State private var dislikes = 0
+
+    var body: some View {
+        VStack(spacing: 25) {
+
+            Text("Feedback App")
+                .font(.largeTitle)
+                .bold()
+
+            HStack(spacing: 40) {
+
+                VStack {
+                    Image(systemName: "hand.thumbsup.fill")
+                        .font(.system(size: 40))
+                        .foregroundColor(.green)
+
+                    Text("\(likes)")
+                        .font(.title)
+
+                    Button("Like") {
+                        likes += 1
+                    }
+                }
+
+                VStack {
+                    Image(systemName: "hand.thumbsdown.fill")
+                        .font(.system(size: 40))
+                        .foregroundColor(.red)
+
+                    Text("\(dislikes)")
+                        .font(.title)
+
+                    Button("Dislike") {
+                        dislikes += 1
+                    }
+                }
+            }
+
+            Button("Reset") {
+                likes = 0
+                dislikes = 0
+            }
+            .padding()
+            .background(Color.blue)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+        }
+        .padding()
+    }
+}
