@@ -1,0 +1,38 @@
+program1: digital counter
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var count = 0
+
+    var body: some View {
+        VStack(spacing: 25) {
+
+            Text("Digital Counter")
+                .font(.largeTitle)
+                .bold()
+
+            Text("\(count)")
+                .font(.system(size: 70))
+                .bold()
+
+            HStack(spacing: 20) {
+
+                Button("-") {
+                    count -= 1
+                }
+
+                Button("Reset") {
+                    count = 0
+                }
+
+                Button("+") {
+                    count += 1
+                }
+            }
+            .font(.title)
+            .buttonStyle(.borderedProminent)
+        }
+        .padding()
+    }
+}
