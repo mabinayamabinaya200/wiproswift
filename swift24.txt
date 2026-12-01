@@ -1,0 +1,176 @@
+program1: dark mode toggle
+
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var isDarkMode = false
+
+    var body: some View {
+        VStack(spacing: 20) {
+
+            Text("Appearance Settings")
+                .font(.title)
+                .bold()
+
+            Text(isDarkMode ? "Dark Mode" : "Light Mode")
+                .font(.headline)
+
+            Button("Change Theme") {
+                isDarkMode.toggle()
+            }
+            .padding()
+            .background(Color.blue)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(isDarkMode ? Color.black : Color.white)
+        .foregroundColor(isDarkMode ? .white : .black)
+    }
+}
+
+program2: character counter
+
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var message = ""
+
+    var body: some View {
+        VStack(spacing: 20) {
+
+            Text("Character Counter")
+                .font(.title)
+                .bold()
+
+            TextField("Enter your message", text: $message)
+                .textFieldStyle(.roundedBorder)
+
+            Text("Characters: \(message.count)")
+                .font(.headline)
+
+            Button("Clear Text") {
+                message = ""
+            }
+            .foregroundColor(.red)
+        }
+        .padding()
+    }
+}
+
+program3: shopping cart quantity
+
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var quantity = 1
+
+    var body: some View {
+        VStack(spacing: 20) {
+
+            Image(systemName: "cart.fill")
+                .font(.system(size: 60))
+                .foregroundColor(.blue)
+
+            Text("Shopping Cart")
+                .font(.title)
+                .bold()
+
+            Text("Quantity: \(quantity)")
+                .font(.headline)
+
+            HStack(spacing: 30) {
+
+                Button("-") {
+                    if quantity > 1 {
+                        quantity -= 1
+                    }
+                }
+
+                Button("+") {
+                    quantity += 1
+                }
+            }
+            .font(.largeTitle)
+
+            Text("Total Items: \(quantity)")
+        }
+        .padding()
+    }
+}
+
+program4: password strength checker
+
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var password = ""
+
+    var body: some View {
+        VStack(spacing: 20) {
+
+            Text("Password Strength")
+                .font(.title)
+                .bold()
+
+            SecureField("Enter Password", text: $password)
+                .textFieldStyle(.roundedBorder)
+
+            if password.isEmpty {
+                Text("Enter a password")
+                    .foregroundColor(.gray)
+
+            } else if password.count < 6 {
+                Text("Weak Password")
+                    .foregroundColor(.red)
+
+            } else if password.count < 10 {
+                Text("Medium Password")
+                    .foregroundColor(.orange)
+
+            } else {
+                Text("Strong Password")
+                    .foregroundColor(.green)
+            }
+        }
+        .padding()
+    }
+}
+
+program5: simple to do completion tracker
+
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var isCompleted = false
+
+    var body: some View {
+        VStack(spacing: 20) {
+
+            Text("Daily Task")
+                .font(.title)
+                .bold()
+
+            Text("Complete Swift Practice")
+                .font(.headline)
+
+            Button(isCompleted ? "Completed" : "Mark as Completed") {
+                isCompleted.toggle()
+            }
+            .padding()
+            .background(isCompleted ? Color.green : Color.blue)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+
+            Image(systemName: isCompleted ? "checkmark.circle.fill" : "circle")
+                .font(.system(size: 50))
+                .foregroundColor(isCompleted ? .green : .gray)
+        }
+        .padding()
+    }
+}
