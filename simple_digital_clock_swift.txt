@@ -1,0 +1,31 @@
+program1: simple digital clock
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var currentTime = Date()
+
+    var body: some View {
+        VStack(spacing: 20) {
+
+            Text("Digital Clock")
+                .font(.largeTitle)
+                .bold()
+
+            Text(currentTime, style: .time)
+                .font(.system(size: 50))
+                .bold()
+                .foregroundColor(.blue)
+
+            Text(currentTime, style: .date)
+                .font(.title3)
+                .foregroundColor(.gray)
+        }
+        .padding()
+        .onReceive(
+            Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+        ) { time in
+            currentTime = time
+        }
+    }
+}
