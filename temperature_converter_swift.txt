@@ -1,0 +1,35 @@
+program1: temperature converter
+
+import SwiftUI
+
+struct ContentView: View {
+    @State private var celsius = ""
+    @State private var fahrenheit = ""
+
+    var body: some View {
+        VStack(spacing: 20) {
+
+            Text("Temperature Converter")
+                .font(.title)
+                .bold()
+
+            TextField("Enter Celsius", text: $celsius)
+                .keyboardType(.decimalPad)
+                .textFieldStyle(.roundedBorder)
+
+            Button("Convert") {
+                if let value = Double(celsius) {
+                    let result = (value * 9 / 5) + 32
+                    fahrenheit = String(format: "%.2f °F", result)
+                } else {
+                    fahrenheit = "Enter valid temperature"
+                }
+            }
+            .buttonStyle(.borderedProminent)
+
+            Text("Fahrenheit: \(fahrenheit)")
+                .font(.title2)
+        }
+        .padding()
+    }
+}
