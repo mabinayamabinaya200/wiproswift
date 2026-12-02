@@ -1,0 +1,190 @@
+program1: navigation screen
+
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 20) {
+
+                Text("Welcome to My App")
+                    .font(.title)
+                    .bold()
+
+                NavigationLink("Go to Profile") {
+                    ProfileScreen()
+                }
+                .font(.headline)
+            }
+            .navigationTitle("Home")
+        }
+    }
+}
+
+struct ProfileScreen: View {
+    var body: some View {
+        VStack(spacing: 15) {
+            Image(systemName: "person.circle.fill")
+                .font(.system(size: 80))
+                .foregroundColor(.blue)
+
+            Text("My Profile")
+                .font(.title)
+
+            Text("Welcome to Profile Page")
+        }
+        .navigationTitle("Profile")
+    }
+}
+
+
+program2: student list
+
+import SwiftUI
+
+struct ContentView: View {
+
+    let students = [
+        "Abinaya",
+        "Arun",
+        "Priya",
+        "Karthik",
+        "Divya"
+    ]
+
+    var body: some View {
+        NavigationStack {
+            List(students, id: \.self) { student in
+                HStack {
+                    Image(systemName: "person.fill")
+                        .foregroundColor(.blue)
+
+                    Text(student)
+                }
+            }
+            .navigationTitle("Students")
+        }
+    }
+}
+
+
+program3: search student
+
+import SwiftUI
+
+struct ContentView: View {
+
+    let students = [
+        "Abinaya",
+        "Arun",
+        "Priya",
+        "Karthik",
+        "Divya"
+    ]
+
+    @State private var searchText = ""
+
+    var filteredStudents: [String] {
+        if searchText.isEmpty {
+            return students
+        }
+
+        return students.filter {
+            $0.localizedCaseInsensitiveContains(searchText)
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            List(filteredStudents, id: \.self) { student in
+                Text(student)
+            }
+            .searchable(text: $searchText)
+            .navigationTitle("Search Students")
+        }
+    }
+}
+
+program4: product list
+
+import SwiftUI
+
+struct ContentView: View {
+
+    let products = [
+        "Laptop",
+        "Mobile",
+        "Headphones",
+        "Keyboard",
+        "Mouse"
+    ]
+
+    var body: some View {
+        NavigationStack {
+            List(products, id: \.self) { product in
+                NavigationLink {
+                    ProductDetail(productName: product)
+                } label: {
+                    HStack {
+                        Image(systemName: "cart.fill")
+                            .foregroundColor(.blue)
+
+                        Text(product)
+                    }
+                }
+            }
+            .navigationTitle("Products")
+        }
+    }
+}
+
+struct ProductDetail: View {
+
+    let productName: String
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Image(systemName: "shippingbox.fill")
+                .font(.system(size: 70))
+                .foregroundColor(.orange)
+
+            Text(productName)
+                .font(.largeTitle)
+                .bold()
+
+            Text("Product Details")
+        }
+        .navigationTitle("Details")
+    }
+}
+
+program5: task list with delete
+
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var tasks = [
+        "Learn Swift",
+        "Practice Coding",
+        "Upload to GitHub",
+        "Revise Concepts"
+    ]
+
+    var body: some View {
+        NavigationStack {
+            List {
+                ForEach(tasks, id: \.self) { task in
+                    Text(task)
+                }
+                .onDelete { indexSet in
+                    tasks.remove(atOffsets: indexSet)
+                }
+            }
+            .navigationTitle("My Tasks")
+            .toolbar {
+                EditButton()
+            }
+        }
+    }
+}
