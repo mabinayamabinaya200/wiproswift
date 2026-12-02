@@ -1,0 +1,174 @@
+program1: registration form 
+
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var name = ""
+    @State private var email = ""
+    @State private var phone = ""
+
+    var body: some View {
+        VStack(spacing: 20) {
+
+            Text("Registration Form")
+                .font(.title)
+                .bold()
+
+            TextField("Enter Name", text: $name)
+                .textFieldStyle(.roundedBorder)
+
+            TextField("Enter Email", text: $email)
+                .textFieldStyle(.roundedBorder)
+
+            TextField("Enter Phone Number", text: $phone)
+                .keyboardType(.phonePad)
+                .textFieldStyle(.roundedBorder)
+
+            Button("Register") {
+                print("Name: \(name)")
+                print("Email: \(email)")
+                print("Phone: \(phone)")
+            }
+            .padding()
+            .frame(maxWidth: .infinity)
+            .background(Color.blue)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+        }
+        .padding()
+    }
+}
+
+
+program2: date picker
+
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var selectedDate = Date()
+
+    var body: some View {
+        VStack(spacing: 20) {
+
+            Text("Select Your Date")
+                .font(.title)
+                .bold()
+
+            DatePicker(
+                "Choose Date",
+                selection: $selectedDate,
+                displayedComponents: .date
+            )
+
+            Text("Selected Date:")
+                .font(.headline)
+
+            Text(selectedDate.formatted(date: .long, time: .omitted))
+                .foregroundColor(.blue)
+        }
+        .padding()
+    }
+}
+
+program3: gender selection
+
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var selectedGender = "Female"
+
+    var body: some View {
+        VStack(spacing: 20) {
+
+            Text("Gender Selection")
+                .font(.title)
+                .bold()
+
+            Picker("Select Gender", selection: $selectedGender) {
+                Text("Female").tag("Female")
+                Text("Male").tag("Male")
+                Text("Other").tag("Other")
+            }
+            .pickerStyle(.segmented)
+
+            Text("Selected: \(selectedGender)")
+                .font(.headline)
+        }
+        .padding()
+    }
+}
+
+program4: terms and conditions
+
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var accepted = false
+
+    var body: some View {
+        VStack(spacing: 20) {
+
+            Text("Terms & Conditions")
+                .font(.title)
+                .bold()
+
+            Text("Please read and accept the terms before continuing.")
+                .multilineTextAlignment(.center)
+
+            Toggle("I Accept the Terms", isOn: $accepted)
+
+            Button("Continue") {
+                print("User Accepted Terms")
+            }
+            .disabled(!accepted)
+            .padding()
+            .frame(maxWidth: .infinity)
+            .background(accepted ? Color.green : Color.gray)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+        }
+        .padding()
+    }
+}
+
+program5: feedback form 
+
+import SwiftUI
+
+struct ContentView: View {
+
+    @State private var feedback = ""
+    @State private var submitted = false
+
+    var body: some View {
+        VStack(spacing: 20) {
+
+            Text("Give Your Feedback")
+                .font(.title)
+                .bold()
+
+            TextEditor(text: $feedback)
+                .frame(height: 150)
+                .border(Color.gray)
+
+            Button("Submit Feedback") {
+                submitted = true
+            }
+            .disabled(feedback.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            .padding()
+            .background(Color.blue)
+            .foregroundColor(.white)
+            .cornerRadius(10)
+
+            if submitted {
+                Text("Thank you for your feedback!")
+                    .foregroundColor(.green)
+            }
+        }
+        .padding()
+    }
+}
