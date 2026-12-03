@@ -1,0 +1,81 @@
+program1: registration form 
+
+
+import SwiftUI
+
+struct RegistrationFormDesign: View {
+
+    @State private var name = ""
+    @State private var email = ""
+    @State private var password = ""
+    @State private var confirmPassword = ""
+
+    var body: some View {
+
+        VStack(spacing: 18) {
+
+            Text("Create Account")
+                .font(.largeTitle)
+                .fontWeight(.bold)
+
+            Text("Register to get started")
+                .foregroundColor(.gray)
+
+            VStack(alignment: .leading, spacing: 12) {
+
+                Text("Full Name")
+                    .fontWeight(.semibold)
+
+                TextField("Enter your name", text: $name)
+                    .padding()
+                    .background(Color.gray.opacity(0.1))
+                    .cornerRadius(10)
+
+                Text("Email Address")
+                    .fontWeight(.semibold)
+
+                TextField("Enter your email", text: $email)
+                    .keyboardType(.emailAddress)
+                    .textInputAutocapitalization(.never)
+                    .padding()
+                    .background(Color.gray.opacity(0.1))
+                    .cornerRadius(10)
+
+                Text("Password")
+                    .fontWeight(.semibold)
+
+                SecureField("Create password", text: $password)
+                    .padding()
+                    .background(Color.gray.opacity(0.1))
+                    .cornerRadius(10)
+
+                Text("Confirm Password")
+                    .fontWeight(.semibold)
+
+                SecureField("Re-enter password", text: $confirmPassword)
+                    .padding()
+                    .background(Color.gray.opacity(0.1))
+                    .cornerRadius(10)
+            }
+
+            Button(action: {
+                print("Registration submitted")
+            }) {
+                Text("Sign Up")
+                    .fontWeight(.bold)
+                    .foregroundColor(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(Color.blue)
+                    .cornerRadius(12)
+            }
+
+            Spacer()
+        }
+        .padding(25)
+    }
+}
+
+#Preview {
+    RegistrationFormDesign()
+}
