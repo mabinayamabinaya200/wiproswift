@@ -1,0 +1,73 @@
+program1: login screen design
+
+
+import SwiftUI
+
+struct LoginScreenDesign: View {
+
+    @State private var email = ""
+    @State private var password = ""
+
+    var body: some View {
+
+        VStack(spacing: 20) {
+
+            Image(systemName: "lock.shield.fill")
+                .font(.system(size: 60))
+                .foregroundColor(.blue)
+
+            Text("Welcome Back!")
+                .font(.largeTitle)
+                .fontWeight(.bold)
+
+            Text("Login to continue")
+                .font(.subheadline)
+                .foregroundColor(.gray)
+
+            VStack(alignment: .leading, spacing: 8) {
+
+                Text("Email Address")
+                    .fontWeight(.semibold)
+
+                TextField("Enter your email", text: $email)
+                    .keyboardType(.emailAddress)
+                    .textInputAutocapitalization(.never)
+                    .padding()
+                    .background(Color.gray.opacity(0.1))
+                    .cornerRadius(10)
+
+                Text("Password")
+                    .fontWeight(.semibold)
+
+                SecureField("Enter your password", text: $password)
+                    .padding()
+                    .background(Color.gray.opacity(0.1))
+                    .cornerRadius(10)
+            }
+
+            Button(action: {
+                print("Login button clicked")
+            }) {
+                Text("Login")
+                    .fontWeight(.bold)
+                    .foregroundColor(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(Color.blue)
+                    .cornerRadius(12)
+            }
+
+            Button("Forgot Password?") {
+                print("Forgot Password clicked")
+            }
+            .foregroundColor(.blue)
+
+            Spacer()
+        }
+        .padding(25)
+    }
+}
+
+#Preview {
+    LoginScreenDesign()
+}
