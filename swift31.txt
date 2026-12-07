@@ -1,0 +1,75 @@
+program1: searchable product list
+
+
+import SwiftUI
+
+struct Product: Identifiable {
+    let id = UUID()
+    let name: String
+    let price: String
+}
+
+struct ContentView: View {
+
+    @State private var searchText = ""
+
+    let products = [
+        Product(name: "Laptop", price: "₹45,000"),
+        Product(name: "Mobile", price: "₹20,000"),
+        Product(name: "Headphones", price: "₹2,000"),
+        Product(name: "Keyboard", price: "₹1,500"),
+        Product(name: "Smart Watch", price: "₹3,000")
+    ]
+
+    var filteredProducts: [Product] {
+        if searchText.isEmpty {
+            return products
+        }
+
+        return products.filter {
+            $0.name.localizedCaseInsensitiveContains(searchText)
+        }
+    }
+
+    var body: some View {
+
+        NavigationStack {
+            VStack {
+
+                TextField("Search products...", text: $searchText)
+                    .textFieldStyle(.roundedBorder)
+                    .padding()
+
+                List(filteredProducts) { product in
+
+                    HStack {
+                        VStack(alignment: .leading) {
+                            Text(product.name)
+                                .font(.headline)
+
+                            Text(product.price)
+                                .font(.subheadline)
+                                .foregroundColor(.green)
+                        }
+
+                        Spacer()
+
+                        Image(systemName: "cart")
+                            .foregroundColor(.blue)
+                    }
+                    .padding(.vertical, 5)
+                }
+            }
+            .navigationTitle("Products")
+        }
+    }
+}
+
+@main
+struct SearchableProductListApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+    }
+}
