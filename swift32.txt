@@ -1,0 +1,84 @@
+program1: shopping cart app
+
+
+import SwiftUI
+
+struct Product: Identifiable {
+    let id = UUID()
+    let name: String
+    let price: Double
+}
+
+struct ContentView: View {
+
+    let products = [
+        Product(name: "Laptop", price: 45000),
+        Product(name: "Mobile", price: 20000),
+        Product(name: "Headphones", price: 2000),
+        Product(name: "Keyboard", price: 1500)
+    ]
+
+    @State private var cart: [Product] = []
+
+    var totalPrice: Double {
+        cart.reduce(0) { $0 + $1.price }
+    }
+
+    var body: some View {
+
+        NavigationStack {
+            VStack {
+
+                Text("Shopping Store")
+                    .font(.largeTitle)
+                    .bold()
+                    .padding()
+
+                List(products) { product in
+
+                    HStack {
+                        VStack(alignment: .leading) {
+                            Text(product.name)
+                                .font(.headline)
+
+                            Text("₹\(product.price, specifier: "%.0f")")
+                                .foregroundColor(.green)
+                        }
+
+                        Spacer()
+
+                        Button("Add") {
+                            cart.append(product)
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
+                }
+
+                VStack(spacing: 10) {
+                    Text("Cart Items: \(cart.count)")
+                        .font(.headline)
+
+                    Text("Total: ₹\(totalPrice, specifier: "%.0f")")
+                        .font(.title2)
+                        .bold()
+
+                    Button("Clear Cart") {
+                        cart.removeAll()
+                    }
+                    .buttonStyle(.bordered)
+                }
+                .padding()
+            }
+            .navigationTitle("Shopping Cart")
+        }
+    }
+}
+
+@main
+struct ShoppingCartApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+    }
+}
