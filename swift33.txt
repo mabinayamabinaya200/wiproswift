@@ -1,0 +1,92 @@
+program1: expense tracker app
+
+
+import SwiftUI
+
+struct Expense: Identifiable {
+    let id = UUID()
+    let title: String
+    let amount: Double
+}
+
+struct ContentView: View {
+
+    @State private var expenses: [Expense] = []
+
+    @State private var expenseName = ""
+    @State private var expenseAmount = ""
+
+    var totalExpense: Double {
+        expenses.reduce(0) { $0 + $1.amount }
+    }
+
+    var body: some View {
+
+        NavigationStack {
+            VStack(spacing: 15) {
+
+                Text("Expense Tracker")
+                    .font(.largeTitle)
+                    .bold()
+
+                VStack(alignment: .leading, spacing: 10) {
+
+                    TextField("Enter expense name", text: $expenseName)
+                        .textFieldStyle(.roundedBorder)
+
+                    TextField("Enter amount", text: $expenseAmount)
+                        .keyboardType(.decimalPad)
+                        .textFieldStyle(.roundedBorder)
+
+                    Button("Add Expense") {
+
+                        if !expenseName.isEmpty,
+                           let amount = Double(expenseAmount),
+                           amount > 0 {
+
+                            let newExpense = Expense(
+                                title: expenseName,
+                                amount: amount
+                            )
+
+                            expenses.append(newExpense)
+
+                            expenseName = ""
+                            expenseAmount = ""
+                        }
+                    }
+                    .buttonStyle(.borderedProminent)
+                }
+                .padding()
+
+                Text("Total Spending: ₹\(totalExpense, specifier: "%.2f")")
+                    .font(.title2)
+                    .bold()
+                    .foregroundColor(.red)
+
+                List(expenses) { expense in
+
+                    HStack {
+                        Text(expense.title)
+
+                        Spacer()
+
+                        Text("₹\(expense.amount, specifier: "%.2f")")
+                            .foregroundColor(.red)
+                    }
+                }
+            }
+            .padding(.top)
+            .navigationTitle("My Expenses")
+        }
+    }
+}
+
+@main
+struct ExpenseTrackerApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+    }
+}
