@@ -1,0 +1,57 @@
+program1: student grade calculator
+
+
+import Foundation
+
+func calculateGrade(average: Double) -> String {
+
+    if average >= 90 {
+        return "A Grade"
+    } else if average >= 75 {
+        return "B Grade"
+    } else if average >= 60 {
+        return "C Grade"
+    } else if average >= 35 {
+        return "D Grade"
+    } else {
+        return "Fail"
+    }
+}
+
+func calculateAverage(marks: [Double]) -> Double {
+    let total = marks.reduce(0, +)
+    return total / Double(marks.count)
+}
+
+print("===== Student Grade Calculator =====")
+
+print("Enter Student Name:")
+let name = readLine() ?? "Unknown"
+
+var marks: [Double] = []
+
+for i in 1...3 {
+
+    print("Enter Mark \(i):")
+
+    if let input = readLine(),
+       let mark = Double(input),
+       mark >= 0 && mark <= 100 {
+
+        marks.append(mark)
+
+    } else {
+        print("Invalid mark entered. Enter a valid mark.")
+        exit(0)
+    }
+}
+
+let total = marks.reduce(0, +)
+let average = calculateAverage(marks: marks)
+let grade = calculateGrade(average: average)
+
+print("\n===== Student Result =====")
+print("Name: \(name)")
+print("Total Marks: \(total)")
+print("Average: \(String(format: "%.2f", average))")
+print("Grade: \(grade)")
