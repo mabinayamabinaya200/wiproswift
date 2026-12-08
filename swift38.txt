@@ -1,0 +1,100 @@
+program1: attendance management
+
+
+import Foundation
+
+struct Student {
+    var name: String
+    var isPresent: Bool
+}
+
+var students: [Student] = [
+    Student(name: "Abinaya", isPresent: false),
+    Student(name: "Priya", isPresent: false),
+    Student(name: "Kavya", isPresent: false),
+    Student(name: "Divya", isPresent: false),
+    Student(name: "Sneha", isPresent: false)
+]
+
+func displayStudents() {
+    print("\n===== STUDENT LIST =====")
+
+    for (index, student) in students.enumerated() {
+        print("\(index + 1). \(student.name)")
+    }
+}
+
+func markAttendance() {
+    displayStudents()
+
+    print("\nEnter student number:")
+    let number = Int(readLine() ?? "") ?? 0
+
+    let index = number - 1
+
+    if index >= 0 && index < students.count {
+        students[index].isPresent = true
+        print("\(students[index].name) marked as Present.")
+    } else {
+        print("Invalid student number.")
+    }
+}
+
+func displayAttendance() {
+    print("\n===== ATTENDANCE REPORT =====")
+
+    var presentCount = 0
+
+    for student in students {
+        let status = student.isPresent ? "Present" : "Absent"
+
+        print("\(student.name) - \(status)")
+
+        if student.isPresent {
+            presentCount += 1
+        }
+    }
+
+    let absentCount = students.count - presentCount
+
+    let percentage = Double(presentCount) /
+                     Double(students.count) * 100
+
+    print("\nTotal Students: \(students.count)")
+    print("Present: \(presentCount)")
+    print("Absent: \(absentCount)")
+    print("Attendance Percentage: \(percentage)%")
+}
+
+while true {
+    print("\n===== ATTENDANCE MANAGEMENT =====")
+    print("1. Display Students")
+    print("2. Mark Attendance")
+    print("3. View Attendance Report")
+    print("4. Exit")
+
+    print("Enter your choice:")
+    let choice = Int(readLine() ?? "") ?? 0
+
+    switch choice {
+    case 1:
+        displayStudents()
+
+    case 2:
+        markAttendance()
+
+    case 3:
+        displayAttendance()
+
+    case 4:
+        print("Attendance system closed.")
+        break
+
+    default:
+        print("Invalid choice.")
+    }
+
+    if choice == 4 {
+        break
+    }
+}
