@@ -1,0 +1,87 @@
+program1: bank account management system 
+
+
+import Foundation
+
+struct BankAccount {
+    var accountHolder: String
+    var accountNumber: Int
+    var balance: Double
+
+    mutating func deposit(amount: Double) {
+        if amount > 0 {
+            balance += amount
+            print("Amount deposited successfully!")
+        } else {
+            print("Enter a valid amount.")
+        }
+    }
+
+    mutating func withdraw(amount: Double) {
+        if amount <= 0 {
+            print("Enter a valid amount.")
+        } else if amount > balance {
+            print("Insufficient balance!")
+        } else {
+            balance -= amount
+            print("Amount withdrawn successfully!")
+        }
+    }
+
+    func displayBalance() {
+        print("Current Balance: Rs. \(balance)")
+    }
+}
+
+print("===== BANK ACCOUNT MANAGEMENT =====")
+
+print("Enter Account Holder Name:")
+let name = readLine() ?? "Unknown"
+
+print("Enter Account Number:")
+let number = Int(readLine() ?? "") ?? 0
+
+print("Enter Initial Balance:")
+let initialBalance = Double(readLine() ?? "") ?? 0
+
+var account = BankAccount(
+    accountHolder: name,
+    accountNumber: number,
+    balance: initialBalance
+)
+
+while true {
+    print("\n1. Deposit")
+    print("2. Withdraw")
+    print("3. Check Balance")
+    print("4. Exit")
+
+    print("Enter your choice:")
+    let choice = Int(readLine() ?? "") ?? 0
+
+    switch choice {
+    case 1:
+        print("Enter deposit amount:")
+        let amount = Double(readLine() ?? "") ?? 0
+        account.deposit(amount: amount)
+
+    case 2:
+        print("Enter withdrawal amount:")
+        let amount = Double(readLine() ?? "") ?? 0
+        account.withdraw(amount: amount)
+
+    case 3:
+        account.displayBalance()
+
+    case 4:
+        print("Thank you for using our banking system!")
+        break
+
+    default:
+        print("Invalid choice. Try again.")
+    }
+
+    if choice == 4 {
+        break
+    }
+}
