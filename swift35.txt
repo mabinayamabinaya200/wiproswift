@@ -1,0 +1,72 @@
+program1: employee salary calculator
+
+
+import Foundation
+
+struct Employee {
+
+    var name: String
+    var employeeID: Int
+    var basicSalary: Double
+
+    func calculateHRA() -> Double {
+        return basicSalary * 0.20
+    }
+
+    func calculateDA() -> Double {
+        return basicSalary * 0.10
+    }
+
+    func calculatePF() -> Double {
+        return basicSalary * 0.12
+    }
+
+    func calculateGrossSalary() -> Double {
+        return basicSalary + calculateHRA() + calculateDA()
+    }
+
+    func calculateNetSalary() -> Double {
+        return calculateGrossSalary() - calculatePF()
+    }
+
+    func displayDetails() {
+
+        print("\n===== Employee Salary Details =====")
+
+        print("Employee Name: \(name)")
+        print("Employee ID: \(employeeID)")
+
+        print("Basic Salary: ₹\(basicSalary)")
+        print("HRA: ₹\(calculateHRA())")
+        print("DA: ₹\(calculateDA())")
+        print("PF Deduction: ₹\(calculatePF())")
+
+        print("Gross Salary: ₹\(calculateGrossSalary())")
+        print("Net Salary: ₹\(calculateNetSalary())")
+    }
+}
+
+print("===== Employee Salary Calculator =====")
+
+print("Enter Employee Name:")
+let name = readLine() ?? "Unknown"
+
+print("Enter Employee ID:")
+let id = Int(readLine() ?? "") ?? 0
+
+print("Enter Basic Salary:")
+let salary = Double(readLine() ?? "") ?? 0
+
+if salary > 0 {
+
+    let employee = Employee(
+        name: name,
+        employeeID: id,
+        basicSalary: salary
+    )
+
+    employee.displayDetails()
+
+} else {
+    print("Invalid Salary!")
+}
