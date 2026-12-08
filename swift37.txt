@@ -1,0 +1,121 @@
+program1: library management
+
+
+import Foundation
+
+struct Book {
+    var title: String
+    var author: String
+    var isAvailable: Bool
+}
+
+var books: [Book] = [
+    Book(title: "Swift Programming", author: "John", isAvailable: true),
+    Book(title: "Python Basics", author: "David", isAvailable: true),
+    Book(title: "Java Fundamentals", author: "Smith", isAvailable: false)
+]
+
+func displayBooks() {
+    print("\n===== LIBRARY BOOKS =====")
+
+    for (index, book) in books.enumerated() {
+        let status = book.isAvailable ? "Available" : "Borrowed"
+
+        print("\(index + 1). \(book.title) - \(book.author) - \(status)")
+    }
+}
+
+func addBook() {
+    print("Enter book title:")
+    let title = readLine() ?? "Unknown"
+
+    print("Enter author name:")
+    let author = readLine() ?? "Unknown"
+
+    let newBook = Book(
+        title: title,
+        author: author,
+        isAvailable: true
+    )
+
+    books.append(newBook)
+
+    print("Book added successfully!")
+}
+
+func borrowBook() {
+    displayBooks()
+
+    print("Enter book number to borrow:")
+    let number = Int(readLine() ?? "") ?? 0
+
+    let index = number - 1
+
+    if index >= 0 && index < books.count {
+        if books[index].isAvailable {
+            books[index].isAvailable = false
+            print("Book borrowed successfully!")
+        } else {
+            print("Book is already borrowed.")
+        }
+    } else {
+        print("Invalid book number.")
+    }
+}
+
+func returnBook() {
+    displayBooks()
+
+    print("Enter book number to return:")
+    let number = Int(readLine() ?? "") ?? 0
+
+    let index = number - 1
+
+    if index >= 0 && index < books.count {
+        if !books[index].isAvailable {
+            books[index].isAvailable = true
+            print("Book returned successfully!")
+        } else {
+            print("This book was not borrowed.")
+        }
+    } else {
+        print("Invalid book number.")
+    }
+}
+
+while true {
+    print("\n===== LIBRARY MANAGEMENT SYSTEM =====")
+    print("1. Display Books")
+    print("2. Add Book")
+    print("3. Borrow Book")
+    print("4. Return Book")
+    print("5. Exit")
+
+    print("Enter your choice:")
+    let choice = Int(readLine() ?? "") ?? 0
+
+    switch choice {
+    case 1:
+        displayBooks()
+
+    case 2:
+        addBook()
+
+    case 3:
+        borrowBook()
+
+    case 4:
+        returnBook()
+
+    case 5:
+        print("Thank you!")
+        break
+
+    default:
+        print("Invalid choice.")
+    }
+
+    if choice == 5 {
+        break
+    }
+}
