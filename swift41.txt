@@ -1,0 +1,147 @@
+program1: employee management
+
+
+import Foundation
+
+struct Employee {
+    var employeeID: Int
+    var name: String
+    var department: String
+    var salary: Double
+}
+
+var employees: [Employee] = [
+    Employee(employeeID: 101, name: "Arun", department: "IT", salary: 30000),
+    Employee(employeeID: 102, name: "Priya", department: "HR", salary: 35000),
+    Employee(employeeID: 103, name: "Kumar", department: "Finance", salary: 40000)
+]
+
+func addEmployee() {
+    print("Enter Employee ID:")
+    let id = Int(readLine() ?? "") ?? 0
+
+    if employees.contains(where: { $0.employeeID == id }) {
+        print("Employee ID already exists.")
+        return
+    }
+
+    print("Enter Employee Name:")
+    let name = readLine() ?? "Unknown"
+
+    print("Enter Department:")
+    let department = readLine() ?? "Unknown"
+
+    print("Enter Salary:")
+    let salary = Double(readLine() ?? "") ?? 0
+
+    if salary <= 0 {
+        print("Invalid salary.")
+        return
+    }
+
+    let newEmployee = Employee(
+        employeeID: id,
+        name: name,
+        department: department,
+        salary: salary
+    )
+
+    employees.append(newEmployee)
+
+    print("Employee added successfully!")
+}
+
+func displayEmployees() {
+    print("\n===== EMPLOYEE DETAILS =====")
+
+    if employees.isEmpty {
+        print("No employee records found.")
+        return
+    }
+
+    for employee in employees {
+        print("ID: \(employee.employeeID)")
+        print("Name: \(employee.name)")
+        print("Department: \(employee.department)")
+        print("Salary: Rs.\(employee.salary)")
+        print("----------------------")
+    }
+}
+
+func searchEmployee() {
+    print("Enter Employee ID:")
+    let id = Int(readLine() ?? "") ?? 0
+
+    if let employee = employees.first(where: { $0.employeeID == id }) {
+        print("\nEmployee Found!")
+        print("Name: \(employee.name)")
+        print("Department: \(employee.department)")
+        print("Salary: Rs.\(employee.salary)")
+    } else {
+        print("Employee not found.")
+    }
+}
+
+func updateSalary() {
+    print("Enter Employee ID:")
+    let id = Int(readLine() ?? "") ?? 0
+
+    if let index = employees.firstIndex(where: { $0.employeeID == id }) {
+        print("Enter New Salary:")
+        let newSalary = Double(readLine() ?? "") ?? 0
+
+        if newSalary > 0 {
+            employees[index].salary = newSalary
+            print("Salary updated successfully!")
+        } else {
+            print("Invalid salary.")
+        }
+    } else {
+        print("Employee not found.")
+    }
+}
+
+func displayEmployeeCount() {
+    print("Total Employees: \(employees.count)")
+}
+
+while true {
+    print("\n===== EMPLOYEE MANAGEMENT SYSTEM =====")
+    print("1. Add Employee")
+    print("2. Display Employees")
+    print("3. Search Employee")
+    print("4. Update Salary")
+    print("5. Employee Count")
+    print("6. Exit")
+
+    print("Enter your choice:")
+    let choice = Int(readLine() ?? "") ?? 0
+
+    switch choice {
+    case 1:
+        addEmployee()
+
+    case 2:
+        displayEmployees()
+
+    case 3:
+        searchEmployee()
+
+    case 4:
+        updateSalary()
+
+    case 5:
+        displayEmployeeCount()
+
+    case 6:
+        print("Employee management system closed.")
+        break
+
+    default:
+        print("Invalid choice.")
+    }
+
+    if choice == 6 {
+        break
+    }
+}
