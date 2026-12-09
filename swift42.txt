@@ -1,0 +1,63 @@
+program1: electricity bill calculator
+
+
+import Foundation
+
+struct ElectricityBill {
+    var customerName: String
+    var consumerNumber: Int
+    var unitsConsumed: Double
+
+    func calculateEnergyCharge() -> Double {
+        var charge = 0.0
+
+        if unitsConsumed <= 100 {
+            charge = unitsConsumed * 1.5
+        } else if unitsConsumed <= 200 {
+            charge = (100 * 1.5) + ((unitsConsumed - 100) * 2.5)
+        } else if unitsConsumed <= 400 {
+            charge = (100 * 1.5) + (100 * 2.5)
+            charge += (unitsConsumed - 200) * 4.0
+        } else {
+            charge = (100 * 1.5) + (100 * 2.5) + (200 * 4.0)
+            charge += (unitsConsumed - 400) * 6.0
+        }
+
+        return charge
+    }
+
+    func displayBill() {
+        let energyCharge = calculateEnergyCharge()
+        let fixedCharge = 50.0
+        let totalBill = energyCharge + fixedCharge
+
+        print("\n----- ELECTRICITY BILL -----")
+        print("Customer Name: \(customerName)")
+        print("Consumer Number: \(consumerNumber)")
+        print("Units Consumed: \(unitsConsumed)")
+        print("Energy Charge: Rs. \(energyCharge)")
+        print("Fixed Charge: Rs. \(fixedCharge)")
+        print("Total Bill: Rs. \(totalBill)")
+    }
+}
+
+print("Enter Customer Name:")
+let name = readLine() ?? ""
+
+print("Enter Consumer Number:")
+let number = Int(readLine() ?? "") ?? 0
+
+print("Enter Units Consumed:")
+let units = Double(readLine() ?? "") ?? -1
+
+if name.isEmpty || number <= 0 || units < 0 {
+    print("Invalid input. Please enter valid details.")
+} else {
+    let bill = ElectricityBill(
+        customerName: name,
+        consumerNumber: number,
+        unitsConsumed: units
+    )
+
+    bill.displayBill()
+}
