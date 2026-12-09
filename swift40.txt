@@ -1,0 +1,139 @@
+program1: hospital management 
+
+
+import Foundation
+
+struct Patient {
+    var patientID: Int
+    var name: String
+    var age: Int
+    var disease: String
+}
+
+var patients: [Patient] = [
+    Patient(patientID: 101, name: "Arun", age: 25, disease: "Fever"),
+    Patient(patientID: 102, name: "Priya", age: 30, disease: "Cold"),
+    Patient(patientID: 103, name: "Kumar", age: 45, disease: "Diabetes")
+]
+
+func registerPatient() {
+    print("Enter Patient ID:")
+    let id = Int(readLine() ?? "") ?? 0
+
+    if patients.contains(where: { $0.patientID == id }) {
+        print("Patient ID already exists.")
+        return
+    }
+
+    print("Enter Patient Name:")
+    let name = readLine() ?? "Unknown"
+
+    print("Enter Patient Age:")
+    let age = Int(readLine() ?? "") ?? 0
+
+    print("Enter Disease:")
+    let disease = readLine() ?? "Unknown"
+
+    let newPatient = Patient(
+        patientID: id,
+        name: name,
+        age: age,
+        disease: disease
+    )
+
+    patients.append(newPatient)
+
+    print("Patient registered successfully!")
+}
+
+func displayPatients() {
+    print("\n===== PATIENT DETAILS =====")
+
+    if patients.isEmpty {
+        print("No patient records found.")
+        return
+    }
+
+    for patient in patients {
+        print("ID: \(patient.patientID)")
+        print("Name: \(patient.name)")
+        print("Age: \(patient.age)")
+        print("Disease: \(patient.disease)")
+        print("----------------------")
+    }
+}
+
+func searchPatient() {
+    print("Enter Patient ID to search:")
+    let id = Int(readLine() ?? "") ?? 0
+
+    if let patient = patients.first(where: { $0.patientID == id }) {
+        print("\nPatient Found!")
+        print("Name: \(patient.name)")
+        print("Age: \(patient.age)")
+        print("Disease: \(patient.disease)")
+    } else {
+        print("Patient not found.")
+    }
+}
+
+func updatePatientAge() {
+    print("Enter Patient ID:")
+    let id = Int(readLine() ?? "") ?? 0
+
+    if let index = patients.firstIndex(where: { $0.patientID == id }) {
+        print("Enter new age:")
+        let newAge = Int(readLine() ?? "") ?? 0
+
+        patients[index].age = newAge
+
+        print("Patient age updated successfully!")
+    } else {
+        print("Patient not found.")
+    }
+}
+
+func displayPatientCount() {
+    print("Total Patients: \(patients.count)")
+}
+
+while true {
+    print("\n===== HOSPITAL MANAGEMENT SYSTEM =====")
+    print("1. Register Patient")
+    print("2. Display Patients")
+    print("3. Search Patient")
+    print("4. Update Patient Age")
+    print("5. Patient Count")
+    print("6. Exit")
+
+    print("Enter your choice:")
+    let choice = Int(readLine() ?? "") ?? 0
+
+    switch choice {
+    case 1:
+        registerPatient()
+
+    case 2:
+        displayPatients()
+
+    case 3:
+        searchPatient()
+
+    case 4:
+        updatePatientAge()
+
+    case 5:
+        displayPatientCount()
+
+    case 6:
+        print("Hospital system closed.")
+        break
+
+    default:
+        print("Invalid choice.")
+    }
+
+    if choice == 6 {
+        break
+    }
+}
