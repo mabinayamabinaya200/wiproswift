@@ -1,0 +1,133 @@
+program: shopping cart
+
+
+import Foundation
+
+struct Product {
+    var name: String
+    var price: Double
+}
+
+var products: [Product] = [
+    Product(name: "Laptop", price: 45000),
+    Product(name: "Headphones", price: 1500),
+    Product(name: "Keyboard", price: 800),
+    Product(name: "Mouse", price: 500),
+    Product(name: "Mobile", price: 20000)
+]
+
+var cart: [Product] = []
+
+func displayProducts() {
+    print("\n===== AVAILABLE PRODUCTS =====")
+
+    for (index, product) in products.enumerated() {
+        print("\(index + 1). \(product.name) - Rs.\(product.price)")
+    }
+}
+
+func addToCart() {
+    displayProducts()
+
+    print("\nEnter product number to add:")
+    let number = Int(readLine() ?? "") ?? 0
+
+    let index = number - 1
+
+    if index >= 0 && index < products.count {
+        cart.append(products[index])
+        print("\(products[index].name) added to cart!")
+    } else {
+        print("Invalid product number.")
+    }
+}
+
+func displayCart() {
+    print("\n===== YOUR SHOPPING CART =====")
+
+    if cart.isEmpty {
+        print("Your cart is empty.")
+        return
+    }
+
+    for (index, product) in cart.enumerated() {
+        print("\(index + 1). \(product.name) - Rs.\(product.price)")
+    }
+
+    let total = cart.reduce(0) { $0 + $1.price }
+
+    print("Total Amount: Rs.\(total)")
+}
+
+func removeFromCart() {
+    displayCart()
+
+    if cart.isEmpty {
+        return
+    }
+
+    print("\nEnter product number to remove:")
+    let number = Int(readLine() ?? "") ?? 0
+
+    let index = number - 1
+
+    if index >= 0 && index < cart.count {
+        let removedProduct = cart.remove(at: index)
+        print("\(removedProduct.name) removed from cart.")
+    } else {
+        print("Invalid product number.")
+    }
+}
+
+func checkout() {
+    if cart.isEmpty {
+        print("Your cart is empty. Add products first.")
+        return
+    }
+
+    displayCart()
+
+    print("\nOrder placed successfully!")
+    cart.removeAll()
+}
+
+while true {
+    print("\n===== ONLINE SHOPPING SYSTEM =====")
+    print("1. View Products")
+    print("2. Add to Cart")
+    print("3. View Cart")
+    print("4. Remove from Cart")
+    print("5. Checkout")
+    print("6. Exit")
+
+    print("Enter your choice:")
+    let choice = Int(readLine() ?? "") ?? 0
+
+    switch choice {
+    case 1:
+        displayProducts()
+
+    case 2:
+        addToCart()
+
+    case 3:
+        displayCart()
+
+    case 4:
+        removeFromCart()
+
+    case 5:
+        checkout()
+
+    case 6:
+        print("Thank you for shopping!")
+        break
+
+    default:
+        print("Invalid choice.")
+    }
+
+    if choice == 6 {
+        break
+    }
+}
